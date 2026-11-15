@@ -387,6 +387,16 @@ function resolveRestApi(
   });
 }
 
+/** Text only: the installer never writes the `auxiliary` block of config.yaml. */
+const BACKGROUND_REVIEW_HINT = {
+  text:
+    'To let Hermes background review save memories (Hermes v0.21.6+), add these to ' +
+    'auxiliary.background_review.extra_tools in config.yaml: ' +
+    'mcp__automem__recall_memory, mcp__automem__store_memory, mcp__automem__update_memory, ' +
+    'mcp__automem__associate_memories, tool_describe. See:',
+  url: 'https://github.com/verygoodplugins/mcp-automem/blob/main/INSTALLATION.md#let-background-review-write-to-automem',
+};
+
 export async function applyHermesSetup(options: HermesSetupOptions): Promise<HostSetupResult> {
   assertEndpointFlag(options.endpoint);
   const run: HermesRun = {};
@@ -711,6 +721,7 @@ export async function applyHermesSetup(options: HermesSetupOptions): Promise<Hos
         { text: 'Restart Hermes, or run /reload-mcp in it.' },
         FIRST_RECALL_STEP,
       ],
+      optional: mode === 'provider' ? undefined : BACKGROUND_REVIEW_HINT,
       guides: [{ label: 'Hermes', url: CLIENT_GUIDES.hermes }],
     }),
     cliOptions.quiet
