@@ -1545,7 +1545,7 @@ auxiliary:
 
 Merge it into any existing `auxiliary:` block rather than adding a second one, then restart Hermes. Add `tool_search` to the list too if you want the reviewer to discover tools by search; with the list above it calls the AutoMem tools by name.
 
-This needs Hermes v0.21.6 or later, the first release with `auxiliary.background_review.extra_tools`. The same release switched MCP tool names to `mcp__<server>__<tool>`; older Hermes builds named them `mcp_automem_*` and have no way to admit them to the background review.
+This needs Hermes 0.21.0 (release tag `v2026.8.31`) or later, the first release with `auxiliary.background_review.extra_tools`. Older Hermes builds have no way to admit AutoMem's tools to the background review.
 
 ### 4. Uninstall
 

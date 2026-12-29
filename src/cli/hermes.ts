@@ -390,7 +390,7 @@ function resolveRestApi(
 /** Text only: the installer never writes the `auxiliary` block of config.yaml. */
 const BACKGROUND_REVIEW_HINT = {
   text:
-    'To let Hermes background review save memories (Hermes v0.21.6+), add these to ' +
+    'To let Hermes background review save memories (Hermes 0.21.0+), add these to ' +
     'auxiliary.background_review.extra_tools in config.yaml: ' +
     'mcp__automem__recall_memory, mcp__automem__store_memory, mcp__automem__update_memory, ' +
     'mcp__automem__associate_memories, tool_describe. See:',
