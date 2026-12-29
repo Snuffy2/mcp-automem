@@ -353,7 +353,7 @@ The server exposes 6 tools to AI assistants. Several are mode-multiplexed — th
 4. **update_memory** — Update existing memory fields (supports `MEMORY_TYPES` enum for `type`).
 5. **delete_memory** — Two modes:
    - **Single (default):** `memory_id` → deletes one memory + its embedding.
-   - **Bulk-by-tag:** `tags: [...]` → bulk-deletes ALL memories matching ANY tag (exact, case-insensitive). No dry-run; verify with `recall_memory({ tags, exhaustive: true })` first.
+   - **Bulk-by-tag:** `tags: [...]` → bulk-deletes ALL memories matching ANY tag (exact, case-insensitive). No dry-run; verify with `recall_memory({ tags, exhaustive: true, current_only: false })` first.
 6. **check_database_health** — Check FalkorDB/Qdrant connection status, degraded state, sync counts, vector dimensions, and enrichment diagnostics when the service provides them.
 
 **Note:** `search_by_tag` tool removed in v0.2.0; use `recall_memory` with `tags` parameter instead. The `get_memory`, `list_memories_by_tag`, `delete_memories_by_tag`, and `store_memories_batch` capabilities ship as parameter-extended modes on the tools above (per the global "Resist Tool Bloat" guidance) rather than as separate tools.

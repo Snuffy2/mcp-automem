@@ -2141,7 +2141,7 @@ Delete one memory by ID or bulk-delete all memories with any exact tag match. Us
 **Parameters:**
 
 - `memory_id` (single mode): Memory to delete
-- `tags` (bulk-by-tag mode): Deletes all memories matching ANY tag exactly, case-insensitive. No dry-run; verify first with `recall_memory({ tags, exhaustive: true })`.
+- `tags` (bulk-by-tag mode): Deletes all memories matching ANY tag exactly, case-insensitive. No dry-run; verify first with `recall_memory({ tags, exhaustive: true, current_only: false })`, because the delete also removes expired and archived memories.
 
 **When to use:**
 

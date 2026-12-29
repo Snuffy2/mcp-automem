@@ -635,7 +635,7 @@ const openClawPlugin = {
       name: 'automem_delete_memory',
       label: 'AutoMem Delete Memory',
       description:
-        'Delete a stored AutoMem memory. Single-mode (set `memory_id`) or bulk-by-tag (set `tags`). Bulk-by-tag has no dry-run; verify with `automem_recall_memory({ tags, exhaustive: true })` first.',
+        'Delete a stored AutoMem memory. Single-mode (set `memory_id`) or bulk-by-tag (set `tags`). Bulk-by-tag has no dry-run; verify with `automem_recall_memory({ tags, exhaustive: true, current_only: false })` first (the delete also removes expired and archived memories).',
       parameters: deleteMemorySchema,
       async execute(_toolCallId, params) {
         const result = await client.deleteMemory(params as DeleteMemoryArgs);
