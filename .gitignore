@@ -224,3 +224,7 @@ mcp-automem.code-workspace
 # MCP Registry publisher
 mcp-publisher
 .mcpregistry_*
+
+# Python bytecode
+__pycache__/
+*.pyc
