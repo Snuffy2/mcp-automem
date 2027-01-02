@@ -281,9 +281,11 @@ For corrections, use supersedes_memory_id instead. This expires the old memory, 
 
 **Mode 1 — ID fetch:** pass \`memory_id\` to retrieve a single memory by ID. All other params are ignored. Routes to GET /memory/{id} and updates last_accessed.
 
-**Mode 2 — Tag enumeration:** pass \`tags\` + \`exhaustive: true\` for paginated exact-match listing (NOT ranked retrieval). Use this for cleanup/audit workflows where ranked retrieval silently undercounts large tag sets. Pair with \`limit\` (≤200) and \`offset\`. Returns \`has_more\`/\`limit\`/\`offset\` page metadata; next page at \`next_offset\`. Tag matching is exact, case-insensitive, any-of mode — \`tag_match: "prefix"\` and \`tag_mode: "all"\` are rejected in this mode.
+**Mode 2 — Tag enumeration:** pass \`tags\` + \`exhaustive: true\` for paginated exact-match listing (NOT ranked retrieval). Pair with \`limit\` (≤200) and \`offset\`. Returns \`has_more\`/\`limit\`/\`offset\` page metadata; next page at \`next_offset\`. Non-current records are dropped per page (counted in \`state_filter\`), so a page may run short. Tag matching is exact, case-insensitive, any-of mode — \`tag_match: "prefix"\` and \`tag_mode: "all"\` are rejected in this mode.
 
-**Mode 3 — Ranked retrieval (default):** hybrid search across vector, keyword, tags, recency, and optional graph expansion. The primary tool for finding relevant context. By default, ranked recall requests current active memories only; set \`current_only: false\` for audits.
+**Mode 3 — Ranked retrieval (default):** hybrid search across vector, keyword, tags, recency, and optional graph expansion. The primary tool for finding relevant context.
+
+Modes 2 and 3 return current memories only by default; \`current_only: false\` includes superseded/expired ones.
 
 **When to use ranked (mode 3):**
 - At conversation start: recall context about the current project/topic
@@ -418,8 +420,7 @@ For corrections, use supersedes_memory_id instead. This expires the old memory, 
         current_only: {
           type: 'boolean',
           default: true,
-          description:
-            'Ranked-mode only. Hide archived, not-yet-valid, expired, invalidated or superseded memories.',
+          description: 'Hide archived, not-yet-valid, expired, invalidated or superseded memories.',
         },
         state_debug: {
           type: 'boolean',
@@ -429,8 +430,7 @@ For corrections, use supersedes_memory_id instead. This expires the old memory, 
         state_mode: {
           type: 'string',
           enum: ['current', 'history'],
-          description:
-            'Ranked-mode only. "history" includes superseded/invalidated memories. Prefer over current_only.',
+          description: '"history" includes superseded/invalidated memories. current_only wins.',
         },
         recency_bias: {
           type: 'string',
@@ -787,7 +787,7 @@ ${Object.entries(RELATION_TYPE_METADATA)
 
 **Mode 1 — Single (default):** pass \`memory_id\` to delete one memory and its embedding. Idempotent: re-running on the same ID is a no-op.
 
-**Mode 2 — Bulk-by-tag:** pass \`tags: [...]\` to delete ALL memories tagged with ANY of these tags. Tag matching is exact (case-insensitive), any-of mode. There is NO dry-run. This can delete thousands of memories in one call. NOT idempotent in practice — re-running may catch new memories that were tagged the same way after the first call. Verify with \`recall_memory({ tags, exhaustive: true })\` first if uncertain.
+**Mode 2 — Bulk-by-tag:** pass \`tags: [...]\` to delete ALL memories tagged with ANY of these tags. Tag matching is exact (case-insensitive), any-of mode. There is NO dry-run. This can delete thousands of memories in one call. NOT idempotent in practice — re-running may catch new memories that were tagged the same way after the first call. Verify with \`recall_memory({ tags, exhaustive: true, current_only: false })\` first if uncertain: the delete also removes expired and archived memories.
 
 **When to use:**
 - Memory contains incorrect information that can't be corrected (Mode 1)
